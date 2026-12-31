@@ -1,0 +1,135 @@
+<Window x:Class="SonicTrellis.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:automation="clr-namespace:System.Windows.Automation;assembly=PresentationCore"
+        Title="SonicTrellis - Audio Converter"
+        Width="900"
+        Height="620"
+        MinWidth="640"
+        MinHeight="440"
+        WindowStartupLocation="CenterScreen"
+        AutomationProperties.Name="SonicTrellis audio converter">
+
+    <Window.InputBindings>
+        <KeyBinding Key="O"
+                    Modifiers="Control"
+                    Command="{x:Static ApplicationCommands.Open}" />
+    </Window.InputBindings>
+
+    <Window.CommandBindings>
+        <CommandBinding Command="{x:Static ApplicationCommands.Open}"
+                        Executed="Open_Executed" />
+    </Window.CommandBindings>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Menu Grid.Row="0"
+              AutomationProperties.Name="Application menu">
+            <MenuItem Header="_File">
+                <MenuItem Header="_Add audio files..."
+                          Command="{x:Static ApplicationCommands.Open}" />
+                <Separator />
+                <MenuItem Header="E_xit"
+                          Click="Exit_Click" />
+            </MenuItem>
+        </Menu>
+
+        <StackPanel Grid.Row="1"
+                    Margin="0,16,0,14">
+            <TextBlock Text="SonicTrellis"
+                       FontSize="26"
+                       FontWeight="SemiBold" />
+            <TextBlock Margin="0,5,0,0"
+                       Text="Build an audio conversion queue. The conversion engine will be added in a later step."
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,12">
+            <Button x:Name="AddFilesButton"
+                    Content="_Add audio files..."
+                    MinWidth="145"
+                    Margin="0,0,8,0"
+                    Padding="12,7"
+                    Click="AddFiles_Click"
+                    AutomationProperties.Name="Add audio files to the queue"
+                    AutomationProperties.HelpText="Opens a file picker. You can select more than one audio file." />
+
+            <Button x:Name="RemoveSelectedButton"
+                    Content="_Remove selected"
+                    MinWidth="145"
+                    Margin="0,0,8,0"
+                    Padding="12,7"
+                    IsEnabled="False"
+                    Click="RemoveSelected_Click"
+                    AutomationProperties.Name="Remove selected audio files from the queue" />
+
+            <Button x:Name="ClearQueueButton"
+                    Content="_Clear queue"
+                    MinWidth="120"
+                    Padding="12,7"
+                    IsEnabled="False"
+                    Click="ClearQueue_Click"
+                    AutomationProperties.Name="Clear the audio conversion queue" />
+        </StackPanel>
+
+        <Grid Grid.Row="3">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="0"
+                   Target="{Binding ElementName=QueueList}"
+                   Content="_Files waiting in the conversion queue:"
+                   Padding="0,0,0,6" />
+
+            <ListView x:Name="QueueList"
+                      Grid.Row="1"
+                      SelectionMode="Extended"
+                      SelectionChanged="QueueList_SelectionChanged"
+                      AutomationProperties.Name="Audio conversion queue"
+                      AutomationProperties.HelpText="Use the arrow keys to review files. Hold Control or Shift to select multiple files.">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="File name"
+                                        DisplayMemberBinding="{Binding FileName}"
+                                        Width="230" />
+                        <GridViewColumn Header="Format"
+                                        DisplayMemberBinding="{Binding Format}"
+                                        Width="100" />
+                        <GridViewColumn Header="Folder"
+                                        DisplayMemberBinding="{Binding Folder}"
+                                        Width="470" />
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Grid>
+
+        <Border Grid.Row="4"
+                Margin="0,14,0,0"
+                Padding="10"
+                BorderThickness="1"
+                BorderBrush="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}"
+                CornerRadius="4">
+            <StackPanel>
+                <TextBlock x:Name="StatusText"
+                           Text="The queue is empty."
+                           FontWeight="SemiBold"
+                           AutomationProperties.Name="Queue status"
+                           AutomationProperties.LiveSetting="Polite" />
+                <TextBlock Margin="0,4,0,0"
+                           Text="No conversion will start in this foundation build."
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
