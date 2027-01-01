@@ -4,6 +4,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SonicTrellis.App", "src\SonicTrellis.App\SonicTrellis.App.csproj", "{7E89D1B9-0E65-4D6D-9C2B-7E6C3B1B4AA1}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SonicTrellis.App.Tests", "tests\SonicTrellis.App.Tests\SonicTrellis.App.Tests.csproj", "{9DC8AEB0-55E8-4E95-83E1-3C0CBE5BBE3A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -14,5 +16,9 @@ Global
 		{7E89D1B9-0E65-4D6D-9C2B-7E6C3B1B4AA1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7E89D1B9-0E65-4D6D-9C2B-7E6C3B1B4AA1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7E89D1B9-0E65-4D6D-9C2B-7E6C3B1B4AA1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9DC8AEB0-55E8-4E95-83E1-3C0CBE5BBE3A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9DC8AEB0-55E8-4E95-83E1-3C0CBE5BBE3A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9DC8AEB0-55E8-4E95-83E1-3C0CBE5BBE3A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9DC8AEB0-55E8-4E95-83E1-3C0CBE5BBE3A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
