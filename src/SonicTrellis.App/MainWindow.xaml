@@ -70,7 +70,8 @@
                     Padding="12,7"
                     IsEnabled="False"
                     Click="RemoveSelected_Click"
-                    AutomationProperties.Name="Remove selected audio files from the queue" />
+                    AutomationProperties.Name="Remove selected audio files from the queue"
+                    AutomationProperties.HelpText="Removes the selected files from this queue. It does not delete the original files." />
 
             <Button x:Name="ClearQueueButton"
                     Content="_Clear queue"
@@ -78,7 +79,8 @@
                     Padding="12,7"
                     IsEnabled="False"
                     Click="ClearQueue_Click"
-                    AutomationProperties.Name="Clear the audio conversion queue" />
+                    AutomationProperties.Name="Clear the audio conversion queue"
+                    AutomationProperties.HelpText="Removes every file from this queue. It does not delete the original files." />
         </StackPanel>
 
         <Grid Grid.Row="3">
