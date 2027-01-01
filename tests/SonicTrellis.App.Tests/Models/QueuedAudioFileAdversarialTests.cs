@@ -49,7 +49,7 @@ public sealed class QueuedAudioFileAdversarialTests
     [Fact]
     public void Constructor_PreservesA255CharacterFileNameWithoutTouchingTheDisk()
     {
-        var fileName = new string('a', 240) + ".mp3";
+        var fileName = new string('a', 251) + ".mp3";
         var path = Path.Combine(Path.GetTempPath(), fileName);
 
         var item = new QueuedAudioFile(path);
