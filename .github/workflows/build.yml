@@ -2,6 +2,9 @@ name: Validation and Windows builds
 
 on:
   workflow_dispatch:
+  push:
+    tags:
+      - 'validate-*'
 
 permissions:
   contents: read
