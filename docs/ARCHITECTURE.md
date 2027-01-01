@@ -96,7 +96,7 @@ If any condition fails, leave every original in place and explain why recycling 
 
 Every feature must add unit and integration tests for its normal, boundary and failure behaviour before it is considered complete. Batch conversion, encoder settings, process cancellation, output verification and source recycling each have explicit test obligations; see [the testing strategy](TESTING-STRATEGY.md).
 
-Hosted GitHub Actions are manual-dispatch only. They do not run on every commit or PR update. A deliberate validation run restores the solution, runs the complete test suite, and publishes ARM64 and x64 only after the tests pass.
+Hosted GitHub Actions do not run on every commit or PR update. A deliberate push of a unique `validate-*` tag (or manual dispatch after the workflow is on the default branch) restores the solution, runs the complete test suite, and publishes ARM64 and x64 only after the tests pass.
 
 ## Dependency policy
 
