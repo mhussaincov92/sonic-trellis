@@ -8,12 +8,18 @@ public sealed class QueuedAudioFile
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(fullPath);
 
+        var suppliedFileName = Path.GetFileName(fullPath);
+        if (string.IsNullOrEmpty(suppliedFileName) || suppliedFileName is "." or "..")
+        {
+            throw new ArgumentException("The path must identify a file, not a directory.", nameof(fullPath));
+        }
+
         FullPath = Path.GetFullPath(fullPath);
         FileName = Path.GetFileName(FullPath);
 
-        if (string.IsNullOrEmpty(FileName) || Directory.Exists(FullPath))
+        if (string.IsNullOrEmpty(FileName))
         {
-            throw new ArgumentException("The path must identify a file, not a directory.", nameof(fullPath));
+            throw new ArgumentException("The path must identify a file.", nameof(fullPath));
         }
 
         Folder = Path.GetDirectoryName(FullPath) ?? string.Empty;
