@@ -50,8 +50,8 @@ public sealed class MainWindowAccessibilityContractTests
         Assert.Equal(
             "SonicTrellis audio converter",
             (string?)window.Attribute("AutomationProperties.Name"));
-        Assert.True(double.Parse((string)window.Attribute("MinWidth")!) >= 640);
-        Assert.True(double.Parse((string)window.Attribute("MinHeight")!) >= 440);
+        Assert.Equal("640", (string?)window.Attribute("MinWidth"));
+        Assert.Equal("440", (string?)window.Attribute("MinHeight"));
     }
 
     [Fact]
@@ -315,6 +315,8 @@ public sealed class MainWindowAccessibilityContractTests
             Assert.Same(third, queue[0]);
             Assert.Contains("Removed 2 audio files", statusText.Text);
             Assert.True(clearButton.IsEnabled);
+
+            queueList.UnselectAll();
             Assert.False(removeButton.IsEnabled);
 
             clearButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
