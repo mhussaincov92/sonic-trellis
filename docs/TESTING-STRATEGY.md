@@ -6,16 +6,23 @@ Testing is part of feature implementation, not a cleanup task after the applicat
 
 GitHub Actions must **not** run a build for every commit or every PR update.
 
-The Windows validation workflow is intentionally triggered only with `workflow_dispatch`. It runs this sequence:
+The Windows validation workflow has only two deliberate triggers:
+
+- A push of a tag whose name starts with `validate-` (for example, `validate-foundation-001`). We create one unique validation tag only when a coherent feature batch is ready.
+- `workflow_dispatch`, for manual runs once the workflow is present on the default branch.
+
+There are no branch-push or pull-request triggers. Ordinary commits, draft PR updates and intermediate fixes must not start hosted builds.
+
+A validation tag captures the exact commit being tested. Do not create a validation tag for an incomplete batch. Do not repeatedly move or reuse a validation tag; create a new unique tag for a later validation attempt.
+
+Every validation run follows this sequence:
 
 1. Restore the solution.
 2. Run the complete automated test suite.
-3. Only if the tests pass, publish the Windows ARM64 build.
-4. Only if the tests pass, publish the Windows x64 build.
+3. Only if all tests pass, publish the Windows ARM64 build.
+4. Only if all tests pass, publish the Windows x64 build.
 
-A developer should trigger this workflow after a coherent feature batch has reached reviewable shape, not after each small commit. Do not manually rerun a failed workflow until its cause is understood and the relevant correction is committed.
-
-Local developer checks can be used while working, but they are not a reason to create repeated hosted CI runs. Before a batch is declared complete, run the full test suite and both architecture publishes.
+A failed run is not automatically rerun. First inspect the failure, add or correct the relevant tests, commit the fix, and then create a new validation tag only when the batch is ready to be checked again.
 
 ## Test layers
 
