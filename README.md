@@ -49,7 +49,7 @@ The desktop project targets .NET 10 for Windows. After the initial project scaff
     dotnet restore .\SonicTrellis.sln
     dotnet build .\SonicTrellis.sln -c Release
 
-Publish targets are `win-arm64` and `win-x64`. Hosted validation is manual-dispatch only: the complete test suite runs first, and the two publish jobs run only if the tests pass. It is intentionally not triggered for every commit or PR update. See [the testing strategy](docs/TESTING-STRATEGY.md).
+Publish targets are `win-arm64` and `win-x64`. Hosted validation runs only when a deliberately created `validate-*` tag is pushed, or by manual dispatch once the workflow is on the default branch. The complete test suite runs first; ARM64 and x64 publish jobs run only if the tests pass. It is not triggered by ordinary commits or PR updates. See [the testing strategy](docs/TESTING-STRATEGY.md).
 
 ## Repository boundaries
 
