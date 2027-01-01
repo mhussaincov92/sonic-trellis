@@ -94,8 +94,9 @@ Automated checks should cover:
 - Correct UI Automation control types and supported patterns for buttons and selection controls.
 - Queue label-to-control association.
 - Live-region configuration and the intended announcement priority.
-- Keyboard shortcut and menu command wiring.
+- Keyboard shortcut and menu command wiring, plus actual keyboard focus traversal through enabled controls.
 - Enabled/disabled states as queue contents and selection change.
+- Multi-selection behaviour reported through the UI Automation Selection pattern.
 - WPF construction and interaction on a dedicated STA thread.
 
 These automated checks inspect WPF markup and real WPF automation peers. They do **not** emulate NVDA speech and must never be described as proof of screen-reader usability.
@@ -143,7 +144,7 @@ The current authored coverage includes:
 - QueuedAudioFile: full-path canonicalisation; relative and dot-segment paths; filename, containing folder and final extension; hidden/extensionless/trailing-dot names; invariant casing; Unicode and combining characters; a 255-character filename component; root, trailing-separator and explicit directory-marker rejection; embedded-null rejection; future/unknown extensions; get-only properties; and paths that do not exist.
 - AudioQueueSelection: existing and within-selection duplicates; case and separator aliases; dot-segment aliases; different folders with the same filename; current-queue seeding; invalid/null selections and continued processing; Unicode and unknown formats; no file-existence requirement; stable order and counts; read-only results through collection interfaces; snapshot behaviour; single enumeration; propagation of unexpected iterator failures; a deterministic 2,048-path generated adversarial set; UNC path canonicalisation without contacting a share; and a 10,000-entry stress input containing 5,000 unique paths and 5,000 duplicates.
 - WPF accessibility markup: window/control names; button help text; queue description and extended selection; label targeting; polite status live region; menu mnemonics; Ctrl+O wiring; and keyboard tab-stop declarations.
-- WPF runtime smoke: STA-thread construction; actual automation peers, control types and Invoke/Selection patterns; live-region metadata; Open command bindings; initial button states; multi-selection; remove; clear; and the resulting status/action states.
+- WPF runtime smoke: STA-thread construction; actual automation peers, control types and Invoke/Selection patterns; accessible help text; live-region metadata; Open command bindings; keyboard focus traversal; initial button states; multi-selection and UI Automation selection reporting; remove; clear; and the resulting status/action states.
 
 These tests do not yet validate conversion, FFmpeg, bitrate settings, output verification, real media metadata, progress parsing, cancellation of a conversion process or Recycle Bin behaviour. Those features do not exist yet and must receive their own focused unit and integration suites when implemented.
 
