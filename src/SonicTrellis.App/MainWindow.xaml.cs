@@ -44,46 +44,23 @@ public partial class MainWindow : System.Windows.Window
             return;
         }
 
-        var knownPaths = new HashSet<string>(
-            _queue.Select(item => item.FullPath),
-            StringComparer.OrdinalIgnoreCase);
+        var result = AudioQueueSelection.PrepareAdditions(dialog.FileNames, _queue);
 
-        var addedCount = 0;
-        var skippedCount = 0;
-
-        foreach (var selectedPath in dialog.FileNames)
+        foreach (var item in result.AddedItems)
         {
-            try
-            {
-                var item = new QueuedAudioFile(selectedPath);
-                if (!knownPaths.Add(item.FullPath))
-                {
-                    skippedCount++;
-                    continue;
-                }
-
-                _queue.Add(item);
-                addedCount++;
-            }
-            catch (Exception exception) when (
-                exception is ArgumentException
-                or IOException
-                or NotSupportedException
-                or System.Security.SecurityException)
-            {
-                skippedCount++;
-            }
+            _queue.Add(item);
         }
 
         UpdateActionStates();
 
+        var addedCount = result.AddedItems.Count;
         var status = addedCount == 1
             ? "Added 1 audio file."
             : $"Added {addedCount} audio files.";
 
-        if (skippedCount > 0)
+        if (result.SkippedCount > 0)
         {
-            status += $" Skipped {skippedCount} duplicate or inaccessible selection(s).";
+            status += $" Skipped {result.SkippedCount} duplicate or inaccessible selection(s).";
         }
 
         status += $" The queue now contains {_queue.Count} file(s).";
