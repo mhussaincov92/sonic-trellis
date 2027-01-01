@@ -2,7 +2,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SonicTrellis.Core", "src\SonicTrellis.Core\SonicTrellis.Core.csproj", "{A9D6CBE1-6B9A-4EB5-9E29-3AF4B6E4B0F1}"
+EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SonicTrellis.App", "src\SonicTrellis.App\SonicTrellis.App.csproj", "{7E89D1B9-0E65-4D6D-9C2B-7E6C3B1B4AA1}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SonicTrellis.Core.Tests", "tests\SonicTrellis.Core.Tests\SonicTrellis.Core.Tests.csproj", "{50D8A5B7-1E39-4F55-B6F3-7D2D5BE1E8C4}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SonicTrellis.App.Tests", "tests\SonicTrellis.App.Tests\SonicTrellis.App.Tests.csproj", "{9DC8AEB0-55E8-4E95-83E1-3C0CBE5BBE3A}"
 EndProject
@@ -12,6 +16,14 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A9D6CBE1-6B9A-4EB5-9E29-3AF4B6E4B0F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A9D6CBE1-6B9A-4EB5-9E29-3AF4B6E4B0F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A9D6CBE1-6B9A-4EB5-9E29-3AF4B6E4B0F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A9D6CBE1-6B9A-4EB5-9E29-3AF4B6E4B0F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{50D8A5B7-1E39-4F55-B6F3-7D2D5BE1E8C4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{50D8A5B7-1E39-4F55-B6F3-7D2D5BE1E8C4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{50D8A5B7-1E39-4F55-B6F3-7D2D5BE1E8C4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{50D8A5B7-1E39-4F55-B6F3-7D2D5BE1E8C4}.Release|Any CPU.Build.0 = Release|Any CPU
 		{7E89D1B9-0E65-4D6D-9C2B-7E6C3B1B4AA1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{7E89D1B9-0E65-4D6D-9C2B-7E6C3B1B4AA1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7E89D1B9-0E65-4D6D-9C2B-7E6C3B1B4AA1}.Release|Any CPU.ActiveCfg = Release|Any CPU

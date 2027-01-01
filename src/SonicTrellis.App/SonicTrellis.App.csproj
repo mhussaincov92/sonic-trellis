@@ -13,4 +13,8 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <AnalysisLevel>latest</AnalysisLevel>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SonicTrellis.Core/SonicTrellis.Core.csproj" />
+  </ItemGroup>
 </Project>
+
