@@ -1,0 +1,58 @@
+name: Validation and Windows builds
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'validate-*'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Full automated test suite
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore solution
+        run: dotnet restore SonicTrellis.sln
+
+      - name: Run all tests
+        run: dotnet test SonicTrellis.sln --configuration Release --no-restore --logger "console;verbosity=normal"
+
+  build:
+    name: Publish ${{ matrix.runtime }}
+    needs: test
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime:
+          - win-arm64
+          - win-x64
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish self-contained application
+        run: >-
+          dotnet publish src/SonicTrellis.App/SonicTrellis.App.csproj
+          --configuration Release
+          --runtime ${{ matrix.runtime }}
+          --self-contained true
+          --output artifacts/${{ matrix.runtime }}

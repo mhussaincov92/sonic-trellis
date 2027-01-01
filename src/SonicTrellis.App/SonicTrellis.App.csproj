@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>SonicTrellis.App</RootNamespace>
+    <AssemblyName>SonicTrellis</AssemblyName>
+    <Version>0.1.0</Version>
+    <Description>An accessible-first, offline Windows audio converter.</Description>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SonicTrellis.Core/SonicTrellis.Core.csproj" />
+  </ItemGroup>
+</Project>
+
