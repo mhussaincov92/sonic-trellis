@@ -17,7 +17,7 @@ SonicTrellis is a fresh audio-converter project. It takes inspiration from usefu
 
 ## Current status
 
-The first foundation build provides an accessible multi-file queue shell: add, select, remove and clear files. A unit-test project now covers queued path metadata, path validation and duplicate queue selection. It does not yet convert audio. The conversion engine, output settings and source-recycling behaviour are planned features, not implemented functionality.
+The first foundation build provides an accessible multi-file queue shell: add, select, remove and clear files. The test project now contains 83 authored test cases across queue/path edge cases, large generated selections, WPF UI Automation contracts and a Windows STA queue smoke test. The suite has not yet been executed. A separate NVDA-first manual test checklist is in [docs/ACCESSIBILITY-TESTING.md](docs/ACCESSIBILITY-TESTING.md). SonicTrellis does not yet convert audio; the conversion engine, output settings and source-recycling behaviour are planned features, not implemented functionality.
 
 ## Planned conversion features
 
