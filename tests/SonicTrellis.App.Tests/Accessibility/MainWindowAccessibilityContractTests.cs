@@ -96,6 +96,12 @@ public sealed class MainWindowAccessibilityContractTests
         Assert.Equal(
             "Clear the audio conversion queue",
             (string?)clear.Attribute("AutomationProperties.Name"));
+        Assert.Equal(
+            "Removes the selected files from this queue. It does not delete the original files.",
+            (string?)remove.Attribute("AutomationProperties.HelpText"));
+        Assert.Equal(
+            "Removes every file from this queue. It does not delete the original files.",
+            (string?)clear.Attribute("AutomationProperties.HelpText"));
         Assert.Equal("False", (string?)remove.Attribute("IsEnabled"));
         Assert.Equal("False", (string?)clear.Attribute("IsEnabled"));
     }
@@ -275,6 +281,12 @@ public sealed class MainWindowAccessibilityContractTests
             Assert.Equal("Add audio files to the queue", AutomationProperties.GetName(addButton));
             Assert.Equal("Remove selected audio files from the queue", AutomationProperties.GetName(removeButton));
             Assert.Equal("Clear the audio conversion queue", AutomationProperties.GetName(clearButton));
+            Assert.Equal(
+                "Removes the selected files from this queue. It does not delete the original files.",
+                AutomationProperties.GetHelpText(removeButton));
+            Assert.Equal(
+                "Removes every file from this queue. It does not delete the original files.",
+                AutomationProperties.GetHelpText(clearButton));
             Assert.Equal("Audio conversion queue", AutomationProperties.GetName(queueList));
             Assert.Equal(AutomationLiveSetting.Polite, AutomationProperties.GetLiveSetting(statusText));
 
