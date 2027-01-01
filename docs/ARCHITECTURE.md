@@ -16,9 +16,9 @@
 The solution will grow into these logical areas as features are implemented:
 
 - **App:** WPF windows, commands, accessible status, focus handling and user settings.
-- **Core:** queue rules, conversion plans, format/profile models and output verification. This layer should not depend on WPF.
-- **Infrastructure:** process launching, FFmpeg/FFprobe discovery, metadata access and filesystem operations.
-- **Tests:** unit tests for queue safety, command construction, process result handling and output verification.
+- **Core:** queue rules, conversion plans, encoder-capability models, output profiles, job state and output verification. This layer should not depend on WPF.
+- **Infrastructure:** process launching, FFmpeg/FFprobe discovery, metadata access, output staging and filesystem operations.
+- **Tests:** unit tests for queue safety, settings validation, command construction, process result handling, output verification and source-recycling eligibility.
 
 The first scaffold intentionally has only the App project. Additional projects will be introduced when there is a tested responsibility to put in them.
 
@@ -30,18 +30,67 @@ The first scaffold intentionally has only the App project. Additional projects w
 - Dynamic queue and conversion status must be exposed to UI Automation and tested with NVDA.
 - Never rely on colour, icons or visual-only progress to communicate state.
 - Errors must explain what happened and what the user can do next.
+- Progress announcements must be throttled to useful milestones; do not flood NVDA with every process update.
 - Accessibility is tested during development, not left as a final polish task.
 
 WPF provides UI Automation integration, but that does not guarantee that every custom interaction is accessible. NVDA verification remains mandatory.
 
+## Batch conversion model
+
+- Adding multiple files to the queue is a primary workflow. Folder import can be added after file-queue handling is stable.
+- Each item has an explicit state: Pending, Preparing, Converting, Verifying, Completed, Failed, or Cancelled.
+- The user can remove pending items and cancel the active conversion. Cancellation must not mark a partial output as completed.
+- Overall queue progress and current-file progress are distinct and exposed as accessible text/value.
+- Start with predictable, conservative concurrency (one conversion at a time); add parallel conversion only after resource and accessibility testing.
+- A failure in one item should be recorded clearly. The queue policy for continuing or stopping on errors must be explicit, never implicit.
+- A batch is eligible for source recycling only when every selected conversion has completed and every output has passed verification. Any failure, cancellation, skipped item or unverifiable output keeps all source files.
+
+## Output settings and encoder capabilities
+
+Settings belong in a user-visible **File > Options** area, with accessible labels, help text, current values and validation messages. Defaults and named output profiles should persist locally.
+
+A conversion profile can specify:
+
+- Output container and audio codec.
+- Bitrate mode: encoder default, supported preset, or a custom value when genuinely supported.
+- Sample rate, including “keep source” where supported.
+- Channel layout, including “keep source”, mono and stereo where supported.
+- VBR quality for codecs that provide a quality-based mode.
+- Compression level for lossless formats where applicable.
+
+Do not present bitrate as a universal setting. Lossless formats do not have a meaningful fixed target bitrate; some lossy encoders accept a range, some accept discrete values, and some expose quality rather than bitrate.
+
+The selected encoder must describe its actual capabilities: supported channel layouts, sample rates, discrete bitrates or minimum/maximum range, whether a custom bitrate is accepted, and quality/compression controls. Validate the complete combination before starting a job. Never silently clamp, round, substitute or resample to a different value. Explain the unsupported combination and let the user correct it.
+
+Display bitrate in familiar kb/s units but store and pass it using explicit bits-per-second values. Unit conversions must be checked for overflow and invalid input.
+
+A default profile applies to all newly queued items. Later, selected queue items may override the defaults individually. The exact profile used by each job is captured when conversion starts so later settings changes cannot mutate a running job.
+
 ## Conversion process rules
 
-- FFmpeg and FFprobe will be launched using argument lists, not shell command strings.
+- FFmpeg and FFprobe will be launched with an argument list, not a shell command string.
 - The app will capture process exit codes, standard output and standard error without blocking the UI thread.
 - Cancellation must terminate the relevant process tree safely.
-- The queue must distinguish pending, running, succeeded, failed and cancelled items.
-- An output is not successful merely because the process started or created a file. Validate existence, non-zero length and successful process completion.
-- The original source is never deleted automatically. Any later Recycle Bin option must be off by default and run only after the entire applicable queue succeeds and all expected outputs pass validation.
+- No intermediate WAV file is created for ordinary file-to-file conversion.
+- Write to a uniquely named temporary output in the destination directory, preserving the real output extension so FFmpeg selects the right muxer.
+- Only after FFmpeg exits successfully should FFprobe verify the container and expected audio stream, and the output pass file existence and non-zero-size checks.
+- Promote a verified temporary output to its final destination only after collision/overwrite policy is satisfied. Remove or clearly invalidate partial outputs after failure.
+- The original source is never deleted during an individual conversion step.
+
+## Safe source removal
+
+The user-facing option should be worded **Move original files to the Recycle Bin after the entire batch succeeds**. It is unchecked by default. Do not implement irreversible permanent deletion as the ordinary cleanup path.
+
+The eligibility check must confirm:
+
+1. Every requested item in the batch reached Completed.
+2. Every output passed verification.
+3. No item was skipped, failed or cancelled.
+4. The source path is not also an output path.
+5. The source is still the same file that was queued (avoid acting on a replaced path).
+6. The Windows Recycle Bin operation reports success.
+
+If any condition fails, leave every original in place and explain why recycling was skipped. Log each recycled source and each skipped/failed attempt. The option must be tested for duplicate inputs, multiple outputs, cue/playlist-derived inputs if later supported, removable/network locations and long paths.
 
 ## Dependency policy
 
