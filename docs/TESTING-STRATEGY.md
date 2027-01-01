@@ -137,7 +137,7 @@ Before a batch is marked complete:
 
 ## Current test coverage
 
-The Windows app test project has **83 authored test cases** covering queue rules and WPF accessibility. The new UI-independent Core test project adds **137 authored test cases**, bringing the current authored total to **220**. These are counts of tests written, not passing results: neither the expanded WPF suite nor the new Core suite has been executed.
+The Windows app test project has **83 authored test cases** covering queue rules and WPF accessibility. The new UI-independent Core test project adds **140 authored test cases**, bringing the current authored total to **223**. These are counts of tests written, not passing results: neither the expanded WPF suite nor the new Core suite has been executed.
 
 The current authored coverage includes:
 
@@ -147,7 +147,7 @@ The current authored coverage includes:
 - WPF runtime smoke: STA-thread construction; actual automation peers, control types and Invoke/Selection patterns; accessible help text; live-region metadata; Open command bindings; keyboard focus traversal; initial button states; multi-selection and UI Automation selection reporting; remove; clear; and the resulting status/action states.
 - Core capability contracts: positive and duplicate bitrate presets; inclusive custom ranges; invalid range endpoints; sample-rate and channel capability invariants; read-only copied collections; encoder identifiers; and quality-range boundaries.
 - Core settings validation: encoder matching; default, constant, average, VBR and lossless modes; missing and conflicting fields; discrete presets and custom bitrate edges; quality boundaries; sample-rate and channel compatibility; aggregation order; actionable property-specific errors; and generated boundary-value sweeps.
-- Core bitrate parsing and profiles: invariant kb/s parsing, precision without rounding, zero/negative/malformed input, overflow, immutable profile identity and independent job snapshots.
+- Core bitrate parsing and profiles: invariant kb/s parsing across Windows cultures, precision without rounding, zero/negative/malformed input, overflow, immutable profile identity and independent job snapshots.
 
 The Core project targets plain `net10.0`; its tests do not need WPF, NVDA, FFmpeg or an installed codec. They validate declared capabilities only and do not query real encoder builds.
 
