@@ -128,6 +128,33 @@ public sealed class MainWindowAccessibilityContractTests
     }
 
     [Fact]
+    public void QueueColumnsHaveReadableHeadingsAndBindToTheCorrectFileProperties()
+    {
+        var columns = LoadWindowMarkup()
+            .Descendants(Presentation + "GridViewColumn")
+            .ToArray();
+
+        Assert.Equal(3, columns.Length);
+        Assert.Collection(
+            columns,
+            column =>
+            {
+                Assert.Equal("File name", (string?)column.Attribute("Header"));
+                Assert.Equal("{Binding FileName}", (string?)column.Attribute("DisplayMemberBinding"));
+            },
+            column =>
+            {
+                Assert.Equal("Format", (string?)column.Attribute("Header"));
+                Assert.Equal("{Binding Format}", (string?)column.Attribute("DisplayMemberBinding"));
+            },
+            column =>
+            {
+                Assert.Equal("Folder", (string?)column.Attribute("Header"));
+                Assert.Equal("{Binding Folder}", (string?)column.Attribute("DisplayMemberBinding"));
+            });
+    }
+
+    [Fact]
     public void StatusTextIsNamedAndConfiguredAsAPoliteLiveRegion()
     {
         var status = FindNamedElement(LoadWindowMarkup(), "StatusText");
