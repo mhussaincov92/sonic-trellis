@@ -66,6 +66,8 @@ public sealed class MainWindowAccessibilityContractTests
         {
             var name = (string?)button.Attribute("AutomationProperties.Name");
             Assert.False(string.IsNullOrWhiteSpace(name));
+            Assert.False(string.IsNullOrWhiteSpace(
+                (string?)button.Attribute("AutomationProperties.HelpText")));
         }
     }
 
@@ -298,8 +300,10 @@ public sealed class MainWindowAccessibilityContractTests
             Assert.Equal(AutomationControlType.Button, addPeer.GetAutomationControlType());
             Assert.IsAssignableFrom<IInvokeProvider>(addPeer.GetPattern(PatternInterface.Invoke));
             Assert.Equal(AutomationControlType.List, queuePeer.GetAutomationControlType());
-            Assert.IsAssignableFrom<ISelectionProvider>(
+            var selectionProvider = Assert.IsAssignableFrom<ISelectionProvider>(
                 queuePeer.GetPattern(PatternInterface.Selection));
+            Assert.True(selectionProvider.CanSelectMultiple);
+            Assert.False(selectionProvider.IsSelectionRequired);
 
             var openBinding = Assert.Single(window.InputBindings.OfType<KeyBinding>()
                 .Where(binding =>
@@ -347,11 +351,21 @@ public sealed class MainWindowAccessibilityContractTests
 
             Assert.Equal(2, queueList.SelectedItems.Count);
             Assert.True(removeButton.IsEnabled);
+            Assert.Equal(2, selectionProvider.GetSelection().Length);
+
+            Assert.Same(addButton, Keyboard.Focus(addButton));
+            Assert.True(addButton.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next)));
+            Assert.Same(removeButton, Keyboard.FocusedElement);
+            Assert.True(removeButton.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next)));
+            Assert.Same(clearButton, Keyboard.FocusedElement);
+            Assert.True(clearButton.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next)));
+            Assert.Same(queueList, Keyboard.FocusedElement);
 
             removeButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 
             Assert.Single(queue);
             Assert.Same(third, queue[0]);
+            Assert.Empty(selectionProvider.GetSelection());
             Assert.Contains("Removed 2 audio files", statusText.Text);
             Assert.True(clearButton.IsEnabled);
 
