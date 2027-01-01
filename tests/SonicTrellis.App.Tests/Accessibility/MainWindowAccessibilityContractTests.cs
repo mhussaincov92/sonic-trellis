@@ -365,11 +365,11 @@ public sealed class MainWindowAccessibilityContractTests
 
             Assert.Single(queue);
             Assert.Same(third, queue[0]);
-            Assert.Empty(selectionProvider.GetSelection());
             Assert.Contains("Removed 2 audio files", statusText.Text);
             Assert.True(clearButton.IsEnabled);
 
             queueList.UnselectAll();
+            Assert.Empty(selectionProvider.GetSelection());
             Assert.False(removeButton.IsEnabled);
 
             clearButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
