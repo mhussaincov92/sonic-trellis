@@ -313,12 +313,14 @@ public static class AudioSettingsValidator
                 if (!capabilities.SupportsAnySampleRate
                     && !capabilities.SupportedSampleRatesHz.Contains(value))
                 {
-                    var supported = string.Join(", ", capabilities.SupportedSampleRatesHz);
+                    var supported = capabilities.SupportedSampleRatesHz.Count > 0
+                        ? $"Supported rates are {string.Join(", ", capabilities.SupportedSampleRatesHz)} Hz."
+                        : "This encoder only supports keeping the source sample rate.";
                     Add(
                         issues,
                         AudioSettingsIssueCode.UnsupportedSampleRate,
                         nameof(settings.SampleRateHz),
-                        $"This encoder does not support {value} Hz. Supported rates are {supported} Hz. The value was not changed.");
+                        $"This encoder does not support {value} Hz. {supported} The value was not changed.");
                 }
 
                 break;
@@ -364,12 +366,14 @@ public static class AudioSettingsValidator
 
         if (!capabilities.SupportedChannelLayouts.Contains(settings.ChannelLayout))
         {
-            var supported = string.Join(", ", capabilities.SupportedChannelLayouts);
+            var supported = capabilities.SupportedChannelLayouts.Count > 0
+                ? $"Supported layouts are: {string.Join(", ", capabilities.SupportedChannelLayouts)}."
+                : "This encoder only supports keeping the source channel layout.";
             Add(
                 issues,
                 AudioSettingsIssueCode.UnsupportedChannelLayout,
                 nameof(settings.ChannelLayout),
-                $"This encoder does not support {settings.ChannelLayout}. Supported layouts are: {supported}.");
+                $"This encoder does not support {settings.ChannelLayout}. {supported}");
         }
     }
 

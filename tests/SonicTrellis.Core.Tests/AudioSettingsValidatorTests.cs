@@ -383,6 +383,22 @@ public sealed class AudioSettingsValidatorTests
     }
 
     [Fact]
+    public void Validate_ExplainsWhenOnlyTheSourceSampleRateIsSupported()
+    {
+        var result = Validate(
+            new AudioEncodingSettings(
+                "libtest",
+                SampleRateMode: SampleRateMode.Explicit,
+                SampleRateHz: 48_000),
+            CreateSourceOnlyCapabilities());
+
+        var issue = Assert.Single(result.Issues.Where(
+            item => item.Code == AudioSettingsIssueCode.UnsupportedSampleRate));
+
+        Assert.Contains("only supports keeping the source sample rate", issue.Message);
+    }
+
+    [Fact]
     public void Validate_ReportsUnknownSampleRateMode()
     {
         var result = Validate(new AudioEncodingSettings(
@@ -429,6 +445,19 @@ public sealed class AudioSettingsValidatorTests
             "libtest", ChannelLayout: OutputChannelLayout.Surround51));
 
         AssertIssue(result, AudioSettingsIssueCode.UnsupportedChannelLayout, nameof(AudioEncodingSettings.ChannelLayout));
+    }
+
+    [Fact]
+    public void Validate_ExplainsWhenOnlyTheSourceChannelLayoutIsSupported()
+    {
+        var result = Validate(
+            new AudioEncodingSettings("libtest", ChannelLayout: OutputChannelLayout.Stereo),
+            CreateSourceOnlyCapabilities());
+
+        var issue = Assert.Single(result.Issues.Where(
+            item => item.Code == AudioSettingsIssueCode.UnsupportedChannelLayout));
+
+        Assert.Contains("only supports keeping the source channel layout", issue.Message);
     }
 
     [Fact]
@@ -537,6 +566,26 @@ public sealed class AudioSettingsValidatorTests
         AudioEncoderCapabilities? capabilities = null)
     {
         return AudioSettingsValidator.Validate(settings, capabilities ?? CreateCapabilities());
+    }
+
+    private static AudioEncoderCapabilities CreateSourceOnlyCapabilities()
+    {
+        return new AudioEncoderCapabilities(
+            encoderId: "libtest",
+            containerId: "test-container",
+            codecId: "test-codec",
+            supportedSampleRatesHz: Array.Empty<int>(),
+            supportsAnySampleRate: false,
+            supportsSourceSampleRate: true,
+            supportedChannelLayouts: Array.Empty<OutputChannelLayout>(),
+            supportsSourceChannelLayout: true,
+            bitrate: new BitrateCapabilities(
+                supportsEncoderDefault: true,
+                supportsConstantBitrate: false,
+                supportsAverageBitrate: false,
+                presetBitratesBps: Array.Empty<int>()),
+            variableQualityRange: new QualityValueRange(0, 9),
+            losslessCompressionRange: new QualityValueRange(0, 12));
     }
 
     private static void AssertIssue(
