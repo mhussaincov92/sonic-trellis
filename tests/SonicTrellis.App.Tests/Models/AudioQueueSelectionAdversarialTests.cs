@@ -203,7 +203,9 @@ public sealed class AudioQueueSelectionAdversarialTests
             [first.FullPath, newPath, second.FullPath, newPath],
             [first, second]);
 
-        Assert.Equal([Path.GetFullPath(newPath)], result.AddedItems.Select(x => x.FullPath));
+        Assert.Collection(
+            result.AddedItems,
+            item => Assert.Equal(Path.GetFullPath(newPath), item.FullPath));
         Assert.Equal(3, result.SkippedCount);
     }
 
@@ -297,7 +299,7 @@ public sealed class AudioQueueSelectionAdversarialTests
     }
 
     [Fact]
-    public void PrepareAdditions_MaintainsInvariantsAcrossASeededAdversarialSelection()
+    public void PrepareAdditions_MaintainsInvariantsAcrossADeterministicAdversarialSelection()
     {
         const int uniquePathCount = 2048;
         var uniquePaths = Enumerable.Range(0, uniquePathCount)
@@ -367,7 +369,9 @@ public sealed class AudioQueueSelectionAdversarialTests
     private static string MakePath(params string[] segments)
     {
         return Path.Combine(
-            [Path.GetTempPath(), "SonicTrellis queue adversarial", .. segments]);
+            new[] { Path.GetTempPath(), "SonicTrellis queue adversarial" }
+                .Concat(segments)
+                .ToArray());
     }
 
     private static IEnumerable<T> YieldThenThrow<T>(T value)
