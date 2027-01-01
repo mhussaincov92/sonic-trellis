@@ -216,7 +216,7 @@ public sealed class AudioSettingsValidatorTests
     [Fact]
     public void Validate_RejectsVbrModeWhenEncoderHasNoVbrRange()
     {
-        var capabilities = CreateCapabilities(vbrRange: null);
+        var capabilities = CreateCapabilities(includeVbrRange: false);
 
         var result = Validate(
             new AudioEncodingSettings("libtest", BitrateMode.VariableQuality, QualityValue: 5),
@@ -262,7 +262,7 @@ public sealed class AudioSettingsValidatorTests
     [Fact]
     public void Validate_RejectsLosslessModeWhenEncoderHasNoCompressionControl()
     {
-        var capabilities = CreateCapabilities(losslessRange: null);
+        var capabilities = CreateCapabilities(includeLosslessRange: false);
 
         var result = Validate(
             new AudioEncodingSettings("libtest", BitrateMode.LosslessCompression, QualityValue: 5),
@@ -554,8 +554,8 @@ public sealed class AudioSettingsValidatorTests
         bool supportsAnySampleRate = false,
         bool supportsSourceSampleRate = true,
         bool supportsSourceChannels = true,
-        QualityValueRange? vbrRange = null,
-        QualityValueRange? losslessRange = null)
+        bool includeVbrRange = true,
+        bool includeLosslessRange = true)
     {
         return new AudioEncoderCapabilities(
             encoderId: "libtest",
@@ -573,7 +573,7 @@ public sealed class AudioSettingsValidatorTests
                 presetBitratesBps: [128_000, 192_000, 320_000],
                 minimumCustomBitrateBps: 64_000,
                 maximumCustomBitrateBps: 512_000),
-            variableQualityRange: vbrRange ?? new QualityValueRange(0, 9),
-            losslessCompressionRange: losslessRange ?? new QualityValueRange(0, 12));
+            variableQualityRange: includeVbrRange ? new QualityValueRange(0, 9) : null,
+            losslessCompressionRange: includeLosslessRange ? new QualityValueRange(0, 12) : null);
     }
 }

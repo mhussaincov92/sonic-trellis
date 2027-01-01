@@ -63,7 +63,7 @@ public sealed class BitrateValueParserTests
     {
         Assert.False(BitrateValueParser.TryParseKilobitsPerSecond(
             input, out _, out var error));
-        Assert.Contains("greater than zero", error, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("greater than zero", error!, StringComparison.OrdinalIgnoreCase);
     }
 
     [Theory]
