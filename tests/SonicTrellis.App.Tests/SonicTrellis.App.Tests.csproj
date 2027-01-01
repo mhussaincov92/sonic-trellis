@@ -21,5 +21,8 @@
 
   <ItemGroup>
     <ProjectReference Include="../../src/SonicTrellis.App/SonicTrellis.App.csproj" />
+    <None Include="../../src/SonicTrellis.App/MainWindow.xaml"
+          Link="TestAssets/MainWindow.xaml"
+          CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
