@@ -11,17 +11,18 @@ public sealed class QueuedAudioFile
         FullPath = Path.GetFullPath(fullPath);
         FileName = Path.GetFileName(FullPath);
 
-        if (string.IsNullOrEmpty(FileName))
+        if (string.IsNullOrEmpty(FileName) || Directory.Exists(FullPath))
         {
-            throw new ArgumentException("The path must identify a file.", nameof(fullPath));
+            throw new ArgumentException("The path must identify a file, not a directory.", nameof(fullPath));
         }
 
         Folder = Path.GetDirectoryName(FullPath) ?? string.Empty;
 
         var extension = Path.GetExtension(FullPath);
-        Format = string.IsNullOrWhiteSpace(extension)
+        var format = extension.TrimStart('.');
+        Format = string.IsNullOrWhiteSpace(format)
             ? "Unknown"
-            : extension.TrimStart('.').ToUpperInvariant();
+            : format.ToUpperInvariant();
     }
 
     public string FullPath { get; }
