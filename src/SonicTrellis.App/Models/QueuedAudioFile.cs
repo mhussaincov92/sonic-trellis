@@ -1,3 +1,4 @@
+using System.IO;
 namespace SonicTrellis.App.Models;
 
 public sealed class QueuedAudioFile
