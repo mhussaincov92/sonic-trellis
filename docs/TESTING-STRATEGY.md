@@ -8,8 +8,8 @@ GitHub Actions must **not** run a build for every commit or every PR update.
 
 The Windows validation workflow has only two deliberate triggers:
 
-- A push of a tag whose name starts with `validate-` (for example, `validate-foundation-001`). We create one unique validation tag only when a coherent feature batch is ready.
-- `workflow_dispatch`, for manual runs once the workflow is present on the default branch.
+- A push of a tag whose name starts with validate- (for example, validate-foundation-001). We create one unique validation tag only when a coherent feature batch is ready.
+- workflow_dispatch, for manual runs once the workflow is present on the default branch.
 
 There are no branch-push or pull-request triggers. Ordinary commits, draft PR updates and intermediate fixes must not start hosted builds.
 
@@ -43,6 +43,8 @@ Cover:
 - Source-recycling eligibility rules.
 
 Unit tests must include normal values, boundary values, malformed values, missing values and conflicting values. They must not depend on the order in which the test runner executes them.
+
+The current queue tests also deliberately exercise hostile enumerables and generated input sets. These checks are intended to catch accidental multiple enumeration, swallowed programming errors, order changes, duplicate-count drift and quadratic behaviour as the queue grows.
 
 ### Component/integration tests
 
@@ -79,21 +81,43 @@ Cover:
 
 Where an external tool is needed, tests must verify the selected executable's architecture/version and record the exact test tool build. Do not silently skip an unavailable mandatory test dependency.
 
+A relevant implementation pattern was reviewed in [KiranVSurendran/MediaEditor](https://github.com/KiranVSurendran/MediaEditor): its WPF/FFmpeg smoke runner generates short synthetic media, exercises UI screens on an STA thread, then checks real outputs, metadata, Unicode paths, progress, batch failures and cancellation cleanup. We should reuse the testing pattern, not its application code. In SonicTrellis, generated media must be short, deterministic and isolated under a unique temporary directory; never use a user's personal audio as an automated fixture.
+
 ### Accessibility validation
 
-Automated tests can check names, roles, values, focusable state and selected UI Automation properties. They cannot prove that NVDA's speech output is useful.
+Accessibility is a testable contract, not a visual styling review.
 
-Manual NVDA regression is a release gate for:
+Automated checks should cover:
 
-- Main-window launch and initial focus.
-- File menu, keyboard shortcuts and multi-file selection.
-- Queue navigation, selection, remove and clear actions.
-- Options navigation and validation messages.
-- Current-file and whole-batch progress announcements.
-- Completion, failure and cancellation announcements.
-- Keyboard-only operation at different window sizes.
+- Explicit accessible names for the window, every action button, the queue and the status element.
+- Useful help text for controls whose purpose or keyboard operation is not self-evident.
+- Correct UI Automation control types and supported patterns for buttons and selection controls.
+- Queue label-to-control association.
+- Live-region configuration and the intended announcement priority.
+- Keyboard shortcut and menu command wiring.
+- Enabled/disabled states as queue contents and selection change.
+- WPF construction and interaction on a dedicated STA thread.
 
-Announcements must be useful and throttled. Do not send a spoken message for every tiny FFmpeg progress update.
+These automated checks inspect WPF markup and real WPF automation peers. They do **not** emulate NVDA speech and must never be described as proof of screen-reader usability.
+
+Manual NVDA regression is a release gate for every visible workflow change. Use the detailed checklist in ACCESSIBILITY-TESTING.md. Test with the Speech Viewer open and record the actual spoken result, not merely whether a control has an AutomationProperties.Name.
+
+Microsoft's [Windows accessibility testing guidance](https://learn.microsoft.com/en-us/windows/uwp/accessibility/accessibility-testing) recommends combining automation with focused assistive-technology testing. The WPF-specific [UI Automation custom control guidance](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/ui-automation-of-a-wpf-custom-control) explains the AutomationPeer model; Microsoft's [UI Automation testing overview](https://learn.microsoft.com/en-us/dotnet/framework/ui-automation/using-ui-automation-for-automated-testing) explains how UI Automation can drive application controls.
+
+Useful Windows inspection tools include Accessibility Insights for Windows, Inspect, AccEvent and UIA Verify. Use them to investigate missing names, incorrect roles/patterns, focus changes and live-region events; they complement, rather than replace, NVDA.
+
+Manual NVDA regression currently covers:
+
+- Main-window launch, title, initial focus and reading order.
+- File menu, keyboard shortcuts and multi-file file-picker selection.
+- Queue row/column announcements, navigation, selection, remove and clear actions.
+- Enabled/disabled action states and status announcements.
+- Options navigation and validation messages when Options is implemented.
+- Current-file and whole-batch progress announcements when conversion is implemented.
+- Completion, partial failure and cancellation announcements when conversion is implemented.
+- Keyboard-only operation at minimum, normal and enlarged window sizes.
+
+Announcements must be useful and throttled. Do not send a spoken message for every tiny FFmpeg progress update. Prefer meaningful milestones and state changes.
 
 ## Batch completion criteria
 
@@ -112,13 +136,26 @@ Before a batch is marked complete:
 
 ## Current test coverage
 
-The initial xUnit test project currently covers:
+The foundation test project now has **78 authored test cases** (31 original cases plus 47 new cases in this batch). This is a count of test cases written, not a claim that the suite has passed. The suite has not yet been executed.
 
-- Queued file path validation and normalisation.
-- File name, containing folder and extension extraction.
-- Case normalisation and unknown extensions.
-- Non-existent path representation (the queue model does not itself open/read audio).
-- Duplicate selection, case-insensitive matching and relative/absolute aliases.
-- Selection order, invalid path skipping, immutable result collection and input immutability.
+The current authored coverage includes:
 
-Further tests must be added alongside the feature code. The present tests do not yet validate conversion, FFmpeg, bitrate settings, output verification, UI Automation at runtime or Recycle Bin behaviour, because those features are not implemented yet.
+- QueuedAudioFile: full-path canonicalisation; relative and dot-segment paths; filename, containing folder and final extension; hidden/extensionless/trailing-dot names; invariant casing; Unicode and combining characters; a 255-character filename component; root and directory rejection; embedded-null rejection; future/unknown extensions; get-only properties; and paths that do not exist.
+- AudioQueueSelection: existing and within-selection duplicates; case and separator aliases; dot-segment aliases; different folders with the same filename; current-queue seeding; invalid/null selections and continued processing; Unicode and unknown formats; no file-existence requirement; stable order and counts; read-only results through collection interfaces; snapshot behaviour; single enumeration; propagation of unexpected iterator failures; a seeded 2,048-path adversarial set; and a 10,000-entry stress input containing 5,000 unique paths and 5,000 duplicates.
+- WPF accessibility markup: window/control names; button help text; queue description and extended selection; label targeting; polite status live region; menu mnemonics; Ctrl+O wiring; and keyboard tab-stop declarations.
+- WPF runtime smoke: STA-thread construction; actual automation peers, control types and Invoke/Selection patterns; live-region metadata; Open command bindings; initial button states; multi-selection; remove; clear; and the resulting status/action states.
+
+These tests do not yet validate conversion, FFmpeg, bitrate settings, output verification, real media metadata, progress parsing, cancellation of a conversion process or Recycle Bin behaviour. Those features do not exist yet and must receive their own focused unit and integration suites when implemented.
+
+The WPF runtime test is an automated smoke check, not a substitute for manual NVDA testing. The first manual accessibility run must still be recorded separately.
+
+## Future test design rules
+
+- Prefer deterministic generated fixtures over private or downloaded media.
+- Never let a test write over a developer's original file.
+- Use fake process, clock, filesystem and Recycle Bin adapters for failure-path coverage.
+- Use unique temporary directories and clean them in finally blocks.
+- Test cancellation at multiple points, including just before and just after process completion.
+- For output checks, independently inspect the produced file rather than trusting only an exit code.
+- Add regression fixtures for every real-world bug that can be reproduced safely.
+- Keep test reports explicit about skipped prerequisites; a missing mandatory dependency is not a passing test.
