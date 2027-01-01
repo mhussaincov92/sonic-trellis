@@ -1,20 +1,34 @@
-name: Build Windows targets
+name: Validation and Windows builds
 
 on:
-  push:
-    branches:
-      - main
-      - foundation/**
-  pull_request:
-    branches:
-      - main
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  test:
+    name: Full automated test suite
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore solution
+        run: dotnet restore SonicTrellis.sln
+
+      - name: Run all tests
+        run: dotnet test SonicTrellis.sln --configuration Release --no-restore --logger "console;verbosity=normal"
+
   build:
-    name: Build ${{ matrix.runtime }}
+    name: Publish ${{ matrix.runtime }}
+    needs: test
     runs-on: windows-latest
     strategy:
       fail-fast: false
