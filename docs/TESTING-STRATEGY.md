@@ -136,12 +136,12 @@ Before a batch is marked complete:
 
 ## Current test coverage
 
-The foundation test project now has **78 authored test cases** (31 original cases plus 47 new cases in this batch). This is a count of test cases written, not a claim that the suite has passed. The suite has not yet been executed.
+The foundation test project now has **83 authored test cases** (31 original cases plus 52 new cases in this batch). This is a count of test cases written, not a claim that the suite has passed. The suite has not yet been executed.
 
 The current authored coverage includes:
 
-- QueuedAudioFile: full-path canonicalisation; relative and dot-segment paths; filename, containing folder and final extension; hidden/extensionless/trailing-dot names; invariant casing; Unicode and combining characters; a 255-character filename component; root and directory rejection; embedded-null rejection; future/unknown extensions; get-only properties; and paths that do not exist.
-- AudioQueueSelection: existing and within-selection duplicates; case and separator aliases; dot-segment aliases; different folders with the same filename; current-queue seeding; invalid/null selections and continued processing; Unicode and unknown formats; no file-existence requirement; stable order and counts; read-only results through collection interfaces; snapshot behaviour; single enumeration; propagation of unexpected iterator failures; a seeded 2,048-path adversarial set; and a 10,000-entry stress input containing 5,000 unique paths and 5,000 duplicates.
+- QueuedAudioFile: full-path canonicalisation; relative and dot-segment paths; filename, containing folder and final extension; hidden/extensionless/trailing-dot names; invariant casing; Unicode and combining characters; a 255-character filename component; root, trailing-separator and explicit directory-marker rejection; embedded-null rejection; future/unknown extensions; get-only properties; and paths that do not exist.
+- AudioQueueSelection: existing and within-selection duplicates; case and separator aliases; dot-segment aliases; different folders with the same filename; current-queue seeding; invalid/null selections and continued processing; Unicode and unknown formats; no file-existence requirement; stable order and counts; read-only results through collection interfaces; snapshot behaviour; single enumeration; propagation of unexpected iterator failures; a deterministic 2,048-path generated adversarial set; UNC path canonicalisation without contacting a share; and a 10,000-entry stress input containing 5,000 unique paths and 5,000 duplicates.
 - WPF accessibility markup: window/control names; button help text; queue description and extended selection; label targeting; polite status live region; menu mnemonics; Ctrl+O wiring; and keyboard tab-stop declarations.
 - WPF runtime smoke: STA-thread construction; actual automation peers, control types and Invoke/Selection patterns; live-region metadata; Open command bindings; initial button states; multi-selection; remove; clear; and the resulting status/action states.
 
