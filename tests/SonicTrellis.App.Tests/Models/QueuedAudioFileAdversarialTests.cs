@@ -111,10 +111,27 @@ public sealed class QueuedAudioFileAdversarialTests
         Assert.Throws<ArgumentException>(() => new QueuedAudioFile(directoryPath));
     }
 
-    [Fact]
-    public void Constructor_RejectsTheCurrentDirectoryMarker()
+    [Theory]
+    [InlineData(".")]
+    [InlineData("..")]
+    [InlineData(@"folder\..")]
+    [InlineData(@"folder\.")]
+    public void Constructor_RejectsExplicitDirectoryMarkers(string path)
     {
-        Assert.Throws<ArgumentException>(() => new QueuedAudioFile("."));
+        Assert.Throws<ArgumentException>(() => new QueuedAudioFile(path));
+    }
+
+    [Fact]
+    public void Constructor_CanonicalizesUncPathsWithoutOpeningTheShare()
+    {
+        const string suppliedPath = @"\\nonexistent-test-server\share\album\track.flac";
+
+        var item = new QueuedAudioFile(suppliedPath);
+
+        Assert.Equal(Path.GetFullPath(suppliedPath), item.FullPath);
+        Assert.Equal("track.flac", item.FileName);
+        Assert.Equal("FLAC", item.Format);
+        Assert.StartsWith(@"\\", item.FullPath, StringComparison.Ordinal);
     }
 
     [Fact]
