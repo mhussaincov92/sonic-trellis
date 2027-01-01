@@ -16,7 +16,7 @@
 The solution will grow into these logical areas as features are implemented:
 
 - **App:** WPF windows, commands, accessible status, focus handling and user settings.
-- **Core:** UI-independent queue rules, encoder-capability contracts, immutable output settings and job snapshots, validation, conversion plans, job state and output verification. It targets `net10.0` and must not depend on WPF, FFmpeg binaries or the Windows shell.
+- **Core:** currently contains UI-independent encoder-capability contracts, immutable output settings and job snapshots, validation and bitrate parsing. It targets `net10.0` and must not depend on WPF, FFmpeg binaries or the Windows shell. Queue rules, conversion plans, job state and output verification are planned Core responsibilities, but have not yet been moved or implemented there.
 - **Infrastructure:** process launching, FFmpeg/FFprobe discovery, metadata access, output staging and filesystem operations.
 - **Tests:** unit tests for queue safety, settings validation, command construction, process result handling, output verification and source-recycling eligibility.
 
