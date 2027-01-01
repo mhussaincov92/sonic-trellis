@@ -17,7 +17,7 @@ SonicTrellis is a fresh audio-converter project. It takes inspiration from usefu
 
 ## Current status
 
-The first foundation build provides an accessible multi-file queue shell: add, select, remove and clear files. It does not yet convert audio. The conversion engine, output settings and source-recycling behaviour are planned features, not implemented functionality.
+The first foundation build provides an accessible multi-file queue shell: add, select, remove and clear files. A unit-test project now covers queued path metadata, path validation and duplicate queue selection. It does not yet convert audio. The conversion engine, output settings and source-recycling behaviour are planned features, not implemented functionality.
 
 ## Planned conversion features
 
@@ -49,7 +49,7 @@ The desktop project targets .NET 10 for Windows. After the initial project scaff
     dotnet restore .\SonicTrellis.sln
     dotnet build .\SonicTrellis.sln -c Release
 
-Publish targets will be documented alongside the build workflow.
+Publish targets are `win-arm64` and `win-x64`. Hosted validation is manual-dispatch only: the complete test suite runs first, and the two publish jobs run only if the tests pass. It is intentionally not triggered for every commit or PR update. See [the testing strategy](docs/TESTING-STRATEGY.md).
 
 ## Repository boundaries
 
