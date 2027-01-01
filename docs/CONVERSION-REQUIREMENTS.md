@@ -139,8 +139,8 @@ No intermediate WAV file should be generated for ordinary file-to-file conversio
 
 The initial WPF shell already accepts multiple file selections. The next implementation slices should be:
 
-1. **Conversion settings model and validation:** codec capability contract, output profiles, bitrate mode/custom value, sample rate and channel layout. Build unit tests before wiring controls.
-2. **Options UI and persistence:** File > Options with named fields/help and settings saved locally; validation must be screen-reader friendly.
+1. **Conversion settings model and validation — implemented in Core, pending validation:** immutable encoder capability contracts, output profiles and job snapshots, bitrate modes/presets/custom ranges, VBR/lossless quality ranges, sample-rate and channel-layout selection, and strict validation. A dedicated plain `net10.0` test project has been added. The suite has not yet been executed. Runtime FFmpeg capability discovery is not implemented in this stage.
+2. **Options UI and persistence — next:** File > Options with named fields/help and settings saved locally; validation must be screen-reader friendly and must present Core validation messages without changing the user's values.
 3. **FFmpeg process runner:** architecture-aware executable discovery, safe argument-list construction, process exit/error handling, cancellation and progress parsing.
 4. **Batch coordinator:** queue states, sequential execution, per-file and whole-batch progress, continue/stop policy and result summary.
 5. **Output finalisation and source recycling:** temporary output, FFprobe validation, collision handling, then the opt-in batch-wide Recycle Bin action.

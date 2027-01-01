@@ -16,11 +16,11 @@
 The solution will grow into these logical areas as features are implemented:
 
 - **App:** WPF windows, commands, accessible status, focus handling and user settings.
-- **Core:** queue rules, conversion plans, encoder-capability models, output profiles, job state and output verification. This layer should not depend on WPF.
+- **Core:** UI-independent queue rules, encoder-capability contracts, immutable output settings and job snapshots, validation, conversion plans, job state and output verification. It targets `net10.0` and must not depend on WPF, FFmpeg binaries or the Windows shell.
 - **Infrastructure:** process launching, FFmpeg/FFprobe discovery, metadata access, output staging and filesystem operations.
 - **Tests:** unit tests for queue safety, settings validation, command construction, process result handling, output verification and source-recycling eligibility.
 
-The first scaffold intentionally has only the App project. Additional projects will be introduced when there is a tested responsibility to put in them.
+The solution now has a UI-independent **Core** class library targeting plain `net10.0`, plus the Windows WPF **App**. The App references Core; Core has no WPF dependency and can be tested without a Windows desktop session. Infrastructure will be introduced when the FFmpeg/FFprobe process boundary has a tested responsibility to own.
 
 ## Accessibility rules
 

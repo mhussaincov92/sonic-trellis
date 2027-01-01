@@ -22,6 +22,28 @@ public sealed class BitrateValueParserTests
         Assert.Null(error);
     }
 
+
+    [Fact]
+    public void TryParseKilobitsPerSecond_UsesInvariantDecimalPointRegardlessOfWindowsCulture()
+    {
+        var originalCulture = System.Globalization.CultureInfo.CurrentCulture;
+        try
+        {
+            System.Globalization.CultureInfo.CurrentCulture =
+                System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
+
+            var parsed = BitrateValueParser.TryParseKilobitsPerSecond(
+                "192.5", out var actual, out var error);
+
+            Assert.True(parsed, error);
+            Assert.Equal(192_500, actual);
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = originalCulture;
+        }
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData("")]
@@ -74,7 +96,7 @@ public sealed class BitrateValueParserTests
     {
         Assert.False(BitrateValueParser.TryParseKilobitsPerSecond(
             input, out _, out var error));
-        Assert.Contains("no rounding", error, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("no rounding", error!, StringComparison.OrdinalIgnoreCase);
     }
 
     [Theory]
@@ -85,6 +107,6 @@ public sealed class BitrateValueParserTests
         Assert.False(BitrateValueParser.TryParseKilobitsPerSecond(
             input, out var actual, out var error));
         Assert.Equal(0, actual);
-        Assert.Contains("large", error, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("large", error!, StringComparison.OrdinalIgnoreCase);
     }
 }

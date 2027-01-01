@@ -137,7 +137,7 @@ Before a batch is marked complete:
 
 ## Current test coverage
 
-The foundation test project now has **83 authored test cases** (31 original cases plus 52 new cases in this batch). This is a count of test cases written, not a claim that the suite has passed. The suite has not yet been executed.
+The Windows app test project has **83 authored test cases** covering queue rules and WPF accessibility. The new UI-independent Core test project adds **137 authored test cases**, bringing the current authored total to **220**. These are counts of tests written, not passing results: neither the expanded WPF suite nor the new Core suite has been executed.
 
 The current authored coverage includes:
 
@@ -145,8 +145,13 @@ The current authored coverage includes:
 - AudioQueueSelection: existing and within-selection duplicates; case and separator aliases; dot-segment aliases; different folders with the same filename; current-queue seeding; invalid/null selections and continued processing; Unicode and unknown formats; no file-existence requirement; stable order and counts; read-only results through collection interfaces; snapshot behaviour; single enumeration; propagation of unexpected iterator failures; a deterministic 2,048-path generated adversarial set; UNC path canonicalisation without contacting a share; and a 10,000-entry stress input containing 5,000 unique paths and 5,000 duplicates.
 - WPF accessibility markup: window/control names; button help text; queue description and extended selection; label targeting; polite status live region; menu mnemonics; Ctrl+O wiring; and keyboard tab-stop declarations.
 - WPF runtime smoke: STA-thread construction; actual automation peers, control types and Invoke/Selection patterns; accessible help text; live-region metadata; Open command bindings; keyboard focus traversal; initial button states; multi-selection and UI Automation selection reporting; remove; clear; and the resulting status/action states.
+- Core capability contracts: positive and duplicate bitrate presets; inclusive custom ranges; invalid range endpoints; sample-rate and channel capability invariants; read-only copied collections; encoder identifiers; and quality-range boundaries.
+- Core settings validation: encoder matching; default, constant, average, VBR and lossless modes; missing and conflicting fields; discrete presets and custom bitrate edges; quality boundaries; sample-rate and channel compatibility; aggregation order; actionable property-specific errors; and generated boundary-value sweeps.
+- Core bitrate parsing and profiles: invariant kb/s parsing, precision without rounding, zero/negative/malformed input, overflow, immutable profile identity and independent job snapshots.
 
-These tests do not yet validate conversion, FFmpeg, bitrate settings, output verification, real media metadata, progress parsing, cancellation of a conversion process or Recycle Bin behaviour. Those features do not exist yet and must receive their own focused unit and integration suites when implemented.
+The Core project targets plain `net10.0`; its tests do not need WPF, NVDA, FFmpeg or an installed codec. They validate declared capabilities only and do not query real encoder builds.
+
+These tests validate bitrate/settings rules against declared capability fixtures, but they do not yet query real FFmpeg encoder capabilities. They also do not validate conversion, FFmpeg process execution, output verification, real media metadata, progress parsing, cancellation of a conversion process or Recycle Bin behaviour. Those features do not exist yet and must receive their own focused unit and integration suites when implemented.
 
 The WPF runtime test is an automated smoke check, not a substitute for manual NVDA testing. The first manual accessibility run must still be recorded separately.
 

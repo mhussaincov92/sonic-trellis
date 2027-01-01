@@ -132,7 +132,7 @@ Pass when the announcement is accurate, concise, not duplicated, and does not in
 
 These checks must be added when the corresponding feature exists. Until then, mark them Not implemented, never Passed.
 
-- Options: labels, help text, keyboard navigation, codec-specific controls, invalid values, clear recovery instructions and focus returned to the invalid field.
+- Options: labels, help text, keyboard navigation and codec-specific controls; confirm that unsupported bitrate presets/custom values, VBR quality, lossless compression, sample rates and channel layouts are explained accurately. Invalid combinations must announce the specific reason and correction, preserve the entered value, and return focus to the invalid field. Verify labels and help text with NVDA Speech Viewer, not only Inspect.
 - Conversion: current file, current-file progress, batch progress and state are exposed as text/value; announcements are throttled.
 - Failure: the failed file and reason are announced; later files follow the selected continue/stop policy.
 - Cancellation: active work stops safely, partial output is not reported as complete, and the queue remains navigable.
